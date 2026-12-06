@@ -1,4 +1,4 @@
-import pump from "pump";
+import { pipeline } from "node:stream";
 import split from "split2";
 
 import { getTransformStream } from "../index.js";
@@ -9,4 +9,10 @@ const options = {
   sentryDsn: process.env.SENTRY_DSN,
 };
 
-pump(process.stdin, split(), await getTransformStream(options), process.stdout);
+pipeline(
+  process.stdin,
+  split(),
+  await getTransformStream(options),
+  process.stdout,
+  () => {},
+);

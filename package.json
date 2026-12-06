@@ -33,7 +33,6 @@
   "dependencies": {
     "npx-import-light": "^1.0.0",
     "pino-pretty": "^13.0.0",
-    "pump": "^3.0.0",
     "split2": "^4.0.0"
   },
   "engines": {
